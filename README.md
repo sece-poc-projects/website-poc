@@ -44,6 +44,21 @@ Set `ALLOW_INDEXING=true` **only** on the final production launch.
 3. Replace `public/images/placeholder/logo.svg` with the college logo SVG.
 4. When analytics, the enquiry form or any embed is added, add its exact origins to the CSP in `next.config.ts`.
 
+## Faculty pages and Sanity CMS
+
+- `/faculty` lists every published faculty member, with department filters and search.
+- `/faculty/<page address>` shows the profile: headshot, details, biography, achievements and courses.
+- Content comes from Sanity project `nh24j5w4` (dataset `production`). Editors use the Studio in
+  [`studio/`](studio/README.md).
+- Pages are prerendered and refresh from Sanity at most every 60 seconds after an edit is published.
+- Headshots are served from Sanity's image CDN, cropped to the editor's hotspot.
+- Each profile carries schema.org `Person` structured data for Google and AI search.
+
+Code: `src/sanity/` (client, queries, cached data functions) and `src/components/faculty/`.
+
+**Offline development:** `SANITY_OFFLINE_FIXTURES=1 npm run dev` serves sample data without calling
+Sanity. Never set it on Vercel.
+
 ## Known POC limits
 
 - CSP allows inline scripts (`'unsafe-inline'`) so the page stays static and cacheable. Before production, move to a nonce-based CSP.
