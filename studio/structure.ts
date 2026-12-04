@@ -1,12 +1,15 @@
 import type {StructureResolver} from 'sanity/structure'
 import {UsersIcon} from '@sanity/icons/Users'
 import {CaseIcon} from '@sanity/icons/Case'
+import {DocumentsIcon} from '@sanity/icons/Documents'
 
-// Sidebar: faculty first (what editors use most), grouped by department too.
+// Sidebar: pages, then faculty (also grouped by department), then departments.
 export const structure: StructureResolver = (S) =>
   S.list()
     .title('Content')
     .items([
+      S.documentTypeListItem('page').title('Pages').icon(DocumentsIcon),
+      S.divider(),
       S.documentTypeListItem('faculty').title('All faculty').icon(UsersIcon),
       S.listItem()
         .title('Faculty by department')

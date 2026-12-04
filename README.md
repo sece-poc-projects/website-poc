@@ -59,6 +59,24 @@ Code: `src/sanity/` (client, queries, cached data functions) and `src/components
 **Offline development:** `SANITY_OFFLINE_FIXTURES=1 npm run dev` serves sample data without calling
 Sanity. Never set it on Vercel.
 
+## Pages built in the Studio (page builder)
+
+Editors create pages under **Pages** in the Studio and assemble them from sections:
+Hero, Text, Key figures, Cards, Photo gallery, Questions and answers, Call to action band,
+Faculty highlight. Each page picks a template:
+
+- **Standard:** breadcrumb, page title and intro, then the sections
+- **Landing:** starts straight with the first section (use a Hero first)
+
+Pages are served by `src/app/[...slug]/page.tsx` at `/<page address>` (sub-pages like
+`/admissions/fees` work). Fixed routes such as `/faculty` win over page addresses.
+Section components live in `src/components/sections/`. The Questions and answers section also
+outputs schema.org `FAQPage` data for Google and AI search.
+
+To add a new section type: add its schema in `studio/schemaTypes/sections/`, list it in
+`PAGE_SECTIONS` (`studio/schemaTypes/documents/page.ts`), add its type in `src/sanity/types.ts`
+and a component plus a `case` in `src/components/sections/Sections.tsx`.
+
 ## Known POC limits
 
 - CSP allows inline scripts (`'unsafe-inline'`) so the page stays static and cacheable. Before production, move to a nonce-based CSP.

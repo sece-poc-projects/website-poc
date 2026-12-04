@@ -29,9 +29,9 @@ export const utilityLinks = [
 ];
 
 export const mainNav = [
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Programmes", href: "/#programmes" },
-  { label: "Admissions", href: "/#admissions" },
+  { label: "Admissions", href: "/admissions" },
   { label: "Faculty", href: "/faculty" },
   { label: "Placements", href: "/#placements" },
   { label: "Campus life", href: "/#campus-life" },
