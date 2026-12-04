@@ -306,8 +306,9 @@ function Cta({ heading, body, buttons, tone }: CtaSection) {
   );
 }
 
-function FacultyHighlight({ heading, faculty }: FacultyHighlightSection) {
-  if (!faculty?.length) return null;
+function FacultyHighlight({ heading, faculty: refs }: FacultyHighlightSection) {
+  const faculty = (refs ?? []).filter((p): p is NonNullable<typeof p> => Boolean(p?.slug));
+  if (!faculty.length) return null;
   return (
     <section className="py-16 md:py-20">
       <div className="shell">
