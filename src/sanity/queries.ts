@@ -75,7 +75,9 @@ export const PAGE_QUERY = defineQuery(`
     sections[] {
       ...,
       _type == "facultyHighlight" => {
-        "faculty": faculty[]->${facultyCardProjection}[defined(slug)]
+        // Plain dereference keeps the editor's order; unpublished profiles come back null
+        // and are dropped by the component.
+        "faculty": faculty[]->${facultyCardProjection}
       }
     }
   }

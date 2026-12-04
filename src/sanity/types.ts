@@ -116,7 +116,7 @@ export type CtaSection = SectionBase & {
 export type FacultyHighlightSection = SectionBase & {
   _type: "facultyHighlight";
   heading?: string | null;
-  faculty: FacultyCard[];
+  faculty: (FacultyCard | null)[] | null;
 };
 
 export type PageSection =
