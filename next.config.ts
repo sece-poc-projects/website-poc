@@ -14,7 +14,8 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  // Faculty headshots are served from Sanity's image CDN.
+  "img-src 'self' blob: data: https://cdn.sanity.io",
   "font-src 'self'",
   "connect-src 'self'",
   "frame-src 'none'",

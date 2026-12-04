@@ -2,12 +2,15 @@
 
 import { useEffect, useId, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { college, mainNav, utilityLinks } from "@/content/home";
 import { Picture } from "./Picture";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const pathname = usePathname();
+  const isCurrent = (href: string) => href !== "/" && !href.startsWith("/#") && pathname.startsWith(href);
 
   useEffect(() => {
     if (!open) return;
@@ -53,21 +56,22 @@ export function SiteHeader() {
             <ul className="flex items-center gap-7 font-bold">
               {mainNav.map((item) => (
                 <li key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
-                    className="py-2 text-[1rem] hover:text-indigo hover:underline hover:decoration-marigold hover:decoration-2 hover:underline-offset-8"
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                    className="py-2 text-[1rem] hover:text-indigo hover:underline hover:decoration-marigold hover:decoration-2 hover:underline-offset-8 aria-[current=page]:text-indigo aria-[current=page]:underline aria-[current=page]:decoration-marigold aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href="#admissions" className="btn btn-primary hidden sm:inline-flex">
+            <Link href="/#admissions" className="btn btn-primary hidden sm:inline-flex">
               Apply now
-            </a>
+            </Link>
             <button
               type="button"
               className="inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink lg:hidden"
@@ -97,13 +101,13 @@ export function SiteHeader() {
           <ul className="divide-y divide-rule">
             {mainNav.map((item) => (
               <li key={item.label}>
-                <a
+                <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className="block py-3 text-lg font-bold"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
             {utilityLinks.map((l) => (
@@ -114,9 +118,9 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <a href="#admissions" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">
+          <Link href="/#admissions" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">
             Apply now
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

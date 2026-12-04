@@ -29,13 +29,13 @@ export const utilityLinks = [
 ];
 
 export const mainNav = [
-  { label: "About", href: "#about" },
-  { label: "Programmes", href: "#programmes" },
-  { label: "Admissions", href: "#admissions" },
-  { label: "Placements", href: "#placements" },
-  { label: "Research", href: "#about" },
-  { label: "Campus life", href: "#campus-life" },
-  { label: "News", href: "#news" },
+  { label: "About", href: "/#about" },
+  { label: "Programmes", href: "/#programmes" },
+  { label: "Admissions", href: "/#admissions" },
+  { label: "Faculty", href: "/faculty" },
+  { label: "Placements", href: "/#placements" },
+  { label: "Campus life", href: "/#campus-life" },
+  { label: "News", href: "/#news" },
 ];
 
 export const hero = {
