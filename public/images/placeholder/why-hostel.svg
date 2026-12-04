@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Photo: hostel and dining">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#D5DBE8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="#EDF0F6"/>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <path d="M0 0L1200 900M1200 0L0 900" stroke="#C9D0E0" stroke-width="2"/>
+  <rect x="231" y="372.1" width="738" height="155.79999999999998" rx="6" fill="#FFFFFF" stroke="#2E3A8C" stroke-width="2"/>
+  <text x="50%" y="443.85" text-anchor="middle" font-family="Arial, sans-serif" font-size="41" font-weight="700" fill="#14213D">Photo: hostel and dining</text>
+  <text x="50%" y="501.25" text-anchor="middle" font-family="Arial, sans-serif" font-size="31" fill="#4A5470">1200 × 900 px placeholder</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-label="Campus life: sports">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#D5DBE8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="1500" fill="#EDF0F6"/>
+  <rect width="1200" height="1500" fill="url(#g)"/>
+  <path d="M0 0L1200 1500M1200 0L0 1500" stroke="#C9D0E0" stroke-width="2"/>
+  <rect x="105" y="645.5" width="990" height="209" rx="6" fill="#FFFFFF" stroke="#2E3A8C" stroke-width="2"/>
+  <text x="50%" y="741.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="55" font-weight="700" fill="#14213D">Campus life: sports</text>
+  <text x="50%" y="818.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="41" fill="#4A5470">1200 × 1500 px placeholder</text>
+</svg>
